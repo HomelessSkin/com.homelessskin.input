@@ -5,11 +5,8 @@ using System.Text.RegularExpressions;
 using Core;
 
 using Unity.Collections;
-using Unity.Entities;
 
 using UnityEngine;
-
-using Random = UnityEngine.Random;
 
 namespace Input
 {
@@ -22,15 +19,6 @@ namespace Input
 
         [Space]
         public SoundAlertCommand command;
-
-#if UNITY_EDITOR
-        protected override void Reset()
-        {
-            base.Reset();
-
-            command.Input.Title = "Sound Alert";
-        }
-#endif
     }
 
     [Serializable]
@@ -103,15 +91,12 @@ namespace Input
 
             var index = 0;
             if (Clips.Length > 1)
-                index = Random.Range(0, Clips.Length);
+                index = UnityEngine.Random.Range(0, Clips.Length);
 
             var clip = new Clip(Clips[index]);
-            clip.Path = Path.Combine("file://", Application.persistentDataPath, "Input/Sound Alerts/", Folder, clip.Path + ".mp3");
+            clip.Path = Path.Combine(Application.persistentDataPath, $"Input/Sound Alerts/{Folder}/{clip.Path}.mp3");
 
-            var input = Input.Clone();
-            input.Message = JsonUtility.ToJson(clip);
-
-            Sys.Add_M(input, World.DefaultGameObjectInjectionWorld.EntityManager);
+            StructedInput.Send<Clip>("Sound Alert", clip);
 
             response = Response.SoundAlert;
         }

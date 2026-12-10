@@ -34,7 +34,7 @@ namespace Input
         {
             [HideInInspector] public string Name;
             public UnityEngine.InputSystem.Key Key;
-            public Perform.Data.Type Type;
+            public StructedPerform.Data.Type Type;
             public string Title;
             [Space]
             public Action _Action;
@@ -44,7 +44,7 @@ namespace Input
             {
                 public bool RemoveInput;
                 [Space]
-                public UnityEvent<OuterInput> Event;
+                public UnityEvent<StructedInput> Event;
             }
         }
         #endregion
@@ -81,7 +81,7 @@ namespace Input
                     if (action.Key != UnityEngine.InputSystem.Key.None)
                         action.Title = action.Key.ToString();
                     else if (!string.IsNullOrEmpty(action.Title))
-                        action.Type = Perform.Data.Type.Outer;
+                        action.Type = StructedPerform.Data.Type.Outer;
 
                     action.Name = $"On {action.Type} {action.Title}";
                 }

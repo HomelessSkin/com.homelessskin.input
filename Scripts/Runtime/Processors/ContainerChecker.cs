@@ -3,7 +3,6 @@ using System;
 using Core;
 
 using Unity.Collections;
-using Unity.Entities;
 
 using UnityEngine;
 
@@ -68,9 +67,9 @@ namespace Input
 
         protected override void Invoke(ref string data, ref Response response, Key key)
         {
-            Sys.Add_M(Input, World.DefaultGameObjectInjectionWorld.EntityManager);
+            //Sys.Add_M(Input, World.DefaultGameObjectInjectionWorld.EntityManager);
 
-            response = Response.Nominal;
+            //response = Response.Nominal;
         }
     }
 }

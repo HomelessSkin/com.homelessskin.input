@@ -5,7 +5,6 @@ using Core;
 using Input;
 
 using Unity.Collections;
-using Unity.Entities;
 
 using UnityEngine;
 
@@ -47,14 +46,14 @@ namespace Whisper
 
         protected override void Invoke(ref string data, ref Response response, Key key)
         {
-            var message = data.Trim().ToLower();
+            //var message = data.Trim().ToLower();
 
-            var input = Input.Clone();
-            input.Message = data.Replace(Title.ToLower(), "").Trim();
+            //var input = Input.Clone();
+            //input.Message = data.Replace(Title.ToLower(), "").Trim();
 
-            Sys.Add_M(input, World.DefaultGameObjectInjectionWorld.EntityManager);
+            //Sys.Add_M(input, World.DefaultGameObjectInjectionWorld.EntityManager);
 
-            response = Response.Nominal;
+            //response = Response.Nominal;
         }
     }
 }

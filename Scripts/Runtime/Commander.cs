@@ -8,6 +8,7 @@ using Core;
 
 using Unity.Burst;
 using Unity.Collections;
+using Unity.Entities;
 using Unity.Jobs;
 using Unity.Jobs.LowLevel.Unsafe;
 
@@ -33,6 +34,8 @@ namespace Input
 
         async void Start()
         {
+            Sys.Add(new StructedPerform { _Data = new NativeList<StructedPerform.Data>(Allocator.Persistent) }, World.DefaultGameObjectInjectionWorld.EntityManager);
+
             await LoadCommands();
 
             var allCommands = new AllCommands();
@@ -118,10 +121,9 @@ namespace Input
             Commands.Add(command);
 
             Log.Info(this, $"Added Command of Type: {command.GetType().FullName}");
-            Log.Object(this, command);
         }
 
-        public Command.Response Process(ref OuterInput input) => Process(ref input.Message, false);
+        public Command.Response Process(ref string input) => Process(ref input, false);
         public Command.Response Process(ref string line, bool isInternal = true)
         {
             var response = Command.Response.Nominal;

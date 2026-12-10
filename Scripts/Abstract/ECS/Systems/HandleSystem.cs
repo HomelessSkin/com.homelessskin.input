@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 using Core;
 
-using Unity.Collections;
 using Unity.Entities;
 
 using UnityEngine;
@@ -13,7 +12,7 @@ namespace Input
 {
     [UpdateInGroup(typeof(InputSystemGroup))]
     [UpdateAfter(typeof(CollectSystem))]
-    public abstract partial class HandleSystem : ManagedSingletonSystem<Perform>
+    public abstract partial class HandleSystem : UnmanagedSingletonSystem<StructedPerform>
     {
         protected static string RulesPath;
 
@@ -27,9 +26,7 @@ namespace Input
         {
             base.OnCreate();
 
-            RequireForUpdate<Perform>();
-
-            ActionDataLength = Enum.GetValues(typeof(Perform.Data.Type)).Length;
+            ActionDataLength = Enum.GetValues(typeof(StructedPerform.Data.Type)).Length;
         }
         protected override void OnUpdate()
         {
@@ -66,11 +63,11 @@ namespace Input
             var toRemove = new List<int>();
 
             var innerActions = new List<UnityAction>();
-            var outerActions = new List<(Controller.Data, Perform.Data)>();
+            var outerActions = new List<(Controller.Data, StructedPerform.Data)>();
 
-            for (int v = 0; v < Value._Data.Count; v++)
+            for (int v = 0; v < Value.ValueRO._Data.Count; v++)
             {
-                var input = Value._Data[v];
+                var input = Value.ValueRO._Data[v];
 
                 if (InnerActions.TryGetValue(input.Key, out var inner))
                 {
@@ -98,7 +95,7 @@ namespace Input
             }
 
             for (int t = toRemove.Count - 1; t >= 0; t--)
-                Value._Data.RemoveAt(toRemove[t]);
+                Value.ValueRW._Data.RemoveAt(toRemove[t]);
 
             for (int i = 0; i < innerActions.Count; i++)
                 innerActions[i].Invoke();
@@ -111,7 +108,7 @@ namespace Input
             }
         }
 
-        protected virtual void AddInnerAction(Key button, Perform.Data.Type type, bool removeInput, UnityAction action)
+        protected virtual void AddInnerAction(Key button, StructedPerform.Data.Type type, bool removeInput, UnityAction action)
         {
             var key = button.ToString().GetHashCode();
             if (!InnerActions.TryGetValue(key, out var actions))
@@ -122,38 +119,38 @@ namespace Input
         }
         protected virtual void ProcessOuterActions()
         {
-            var added = EntityManager.CreateEntityQuery(typeof(AddActionRequest));
-            var removed = EntityManager.CreateEntityQuery(typeof(RemoveActionRequest));
-            var toDestroy = new List<Entity>();
+            //var added = EntityManager.CreateEntityQuery(typeof(AddActionRequest));
+            //var removed = EntityManager.CreateEntityQuery(typeof(RemoveActionRequest));
+            //var toDestroy = new List<Entity>();
 
-            var addEs = added.ToEntityArray(Allocator.Temp);
-            for (int e = 0; e < addEs.Length; e++)
-            {
-                var entity = addEs[e];
-                var request = EntityManager.GetComponentObject<AddActionRequest>(entity);
-                if (Group == request.Group)
-                {
-                    AddOuterAction(request.Data);
+            //var addEs = added.ToEntityArray(Allocator.Temp);
+            //for (int e = 0; e < addEs.Length; e++)
+            //{
+            //    var entity = addEs[e];
+            //    var request = EntityManager.GetComponentObject<AddActionRequest>(entity);
+            //    if (Group == request.Group)
+            //    {
+            //        AddOuterAction(request.Data);
 
-                    toDestroy.Add(entity);
-                }
-            }
+            //        toDestroy.Add(entity);
+            //    }
+            //}
 
-            var remEs = removed.ToEntityArray(Allocator.Temp);
-            for (int e = 0; e < remEs.Length; e++)
-            {
-                var entity = remEs[e];
-                var request = EntityManager.GetComponentObject<RemoveActionRequest>(entity);
-                if (Group == request.Group)
-                {
-                    RemoveOuterAction(request.Key);
+            //var remEs = removed.ToEntityArray(Allocator.Temp);
+            //for (int e = 0; e < remEs.Length; e++)
+            //{
+            //    var entity = remEs[e];
+            //    var request = EntityManager.GetComponentObject<RemoveActionRequest>(entity);
+            //    if (Group == request.Group)
+            //    {
+            //        RemoveOuterAction(request.Key);
 
-                    toDestroy.Add(entity);
-                }
-            }
+            //        toDestroy.Add(entity);
+            //    }
+            //}
 
-            for (int e = 0; e < toDestroy.Count; e++)
-                EntityManager.DestroyEntity(toDestroy[e]);
+            //for (int e = 0; e < toDestroy.Count; e++)
+            //    EntityManager.DestroyEntity(toDestroy[e]);
         }
         protected virtual void AddOuterAction(Controller.Data data)
         {
@@ -187,7 +184,7 @@ namespace Input
         protected class InnerAction
         {
             public Key Key;
-            public Perform.Data.Type Type;
+            public StructedPerform.Data.Type Type;
             [Space]
             public bool RemoveInput;
             public UnityAction Action;

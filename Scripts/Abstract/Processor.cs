@@ -17,15 +17,6 @@ namespace Input
         [Space]
         [TextArea(20, 50)] public string JSON;
 
-        protected override void Reset()
-        {
-            base.Reset();
-
-            Command.Input = new OuterInput();
-            Command.Input.Source = "Message";
-            Command.Input.Agent = "Chatter";
-        }
-
         void OnValidate()
         {
             JSON = JsonUtility.ToJson(Command, true);
@@ -39,9 +30,6 @@ namespace Input
         public bool IsPublic;
         public bool IsFinal;
         public float Priority;
-
-        [Space]
-        [LogInfo] public OuterInput Input;
 
         public abstract Key[] GetKeys(int index);
         public abstract string[] GetPhrases();
