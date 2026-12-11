@@ -93,21 +93,8 @@ namespace Input
 
                     var type = processor.Command.GetType();
                     for (int f = 0; f < files.Length; f++)
-                        await AddCommand(await LoadCommand(files[f], type));
+                        await AddCommand(await LoadCommand(files[f], type) as Command);
                 }
-            }
-
-            async Task<Command> LoadCommand(string file, Type type)
-            {
-                var text = await File.ReadAllTextAsync(file);
-                if (!string.IsNullOrEmpty(text))
-                {
-                    var obj = JsonUtility.FromJson(text, type);
-
-                    return obj as Command;
-                }
-
-                return null;
             }
         }
         public async Task AddCommand(Command command)
@@ -192,6 +179,15 @@ namespace Input
             message.Dispose();
 
             return response;
+        }
+
+        async Task<object> LoadCommand(string file, Type type)
+        {
+            var text = await File.ReadAllTextAsync(file);
+            if (!string.IsNullOrEmpty(text))
+                return JsonUtility.FromJson(text, type);
+
+            return null;
         }
 
         [BurstCompile]

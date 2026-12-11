@@ -1,7 +1,5 @@
 using System;
 
-using Core;
-
 using Input;
 
 using Unity.Collections;
@@ -24,7 +22,7 @@ namespace Whisper
     public class TitledMessageCommand : Command
     {
         [Space]
-        [LogInfo] public string Title;
+        public string Title;
 
         public override Key[] GetKeys(int index) => new Key[]
         {
@@ -46,14 +44,9 @@ namespace Whisper
 
         protected override void Invoke(ref string data, ref Response response, Key key)
         {
-            //var message = data.Trim().ToLower();
+            StructedInput.Send<string>(Title, data);
 
-            //var input = Input.Clone();
-            //input.Message = data.Replace(Title.ToLower(), "").Trim();
-
-            //Sys.Add_M(input, World.DefaultGameObjectInjectionWorld.EntityManager);
-
-            //response = Response.Nominal;
+            response = Response.Nominal;
         }
     }
 }

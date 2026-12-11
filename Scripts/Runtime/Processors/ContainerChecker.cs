@@ -1,7 +1,5 @@
 using System;
 
-using Core;
-
 using Unity.Collections;
 
 using UnityEngine;
@@ -22,8 +20,12 @@ namespace Input
     public class ContainerCheckerCommand : Command
     {
         [Space]
+        public string Title;
+        public string Payload;
+
+        [Space]
         [Tooltip("Maximum 6-7 Words a Key")]
-        [LogInfo] public Input.Key[] Keys;
+        public Input.Key[] Keys;
 
         public override Key[] GetKeys(int index)
         {
@@ -67,9 +69,9 @@ namespace Input
 
         protected override void Invoke(ref string data, ref Response response, Key key)
         {
-            //Sys.Add_M(Input, World.DefaultGameObjectInjectionWorld.EntityManager);
+            StructedInput.Send<string>(Title, Payload);
 
-            //response = Response.Nominal;
+            response = Response.Nominal;
         }
     }
 }

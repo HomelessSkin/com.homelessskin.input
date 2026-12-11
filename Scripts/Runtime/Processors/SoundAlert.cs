@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Text.RegularExpressions;
 
 using Core;
@@ -25,14 +24,14 @@ namespace Input
     public class SoundAlertCommand : Command
     {
         [Space]
-        [LogInfo] public string Folder;
+        public string Folder;
 
         [Space]
         [Tooltip("Maximum 6-7 Words a Key")]
-        [LogInfo] public Input.Key[] Keys;
+        public Input.Key[] Keys;
 
         [Space]
-        [LogInfo] public Clip[] Clips;
+        public Clip[] Clips;
 
         public override Key[] GetKeys(int index)
         {
@@ -94,7 +93,7 @@ namespace Input
                 index = UnityEngine.Random.Range(0, Clips.Length);
 
             var clip = new Clip(Clips[index]);
-            clip.Path = Path.Combine(Application.persistentDataPath, $"Input/Sound Alerts/{Folder}/{clip.Path}.mp3");
+            clip.Path = $"file://{Application.persistentDataPath}/Input/Sound Alerts/{Folder}/{clip.Path}.mp3";
 
             StructedInput.Send<Clip>("Sound Alert", clip);
 

@@ -8,10 +8,10 @@ using UnityEngine;
 
 namespace Input
 {
-    public abstract class Processor : KeyScriptable, ILogTarget
+    public abstract class Processor : KeyScriptable
     {
         public abstract string JSONPath { get; }
-        [LogInfo] public abstract Command Command { get; }
+        public abstract Command Command { get; }
 
 #if UNITY_EDITOR
         [Space]
@@ -25,7 +25,7 @@ namespace Input
     }
 
     [Serializable]
-    public abstract class Command : ILogTarget
+    public abstract class Command
     {
         public bool IsPublic;
         public bool IsFinal;
@@ -69,8 +69,8 @@ namespace Input
         }
     }
     [Serializable]
-    public class Key : ILogTarget
+    public class Key
     {
-        [LogInfo] public string[] Cuts;
+        public string[] Cuts;
     }
 }
